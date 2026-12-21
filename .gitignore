@@ -12,3 +12,4 @@ keystore.properties
 .externalNativeBuild/
 .cxx/
 captures/
+release/

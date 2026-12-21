@@ -1,0 +1,129 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService"/></intent>
+        <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/></intent>
+        <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="geo"/></intent>
+        <intent><action android:name="android.intent.action.DIAL"/></intent>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE"/></intent>
+        <intent><action android:name="android.settings.SETTINGS"/></intent>
+        <package android:name="com.google.android.youtube"/>
+        <package android:name="com.netflix.mediaclient"/>
+        <package android:name="com.disney.disneyplus"/>
+        <package android:name="com.reddit.frontpage"/>
+        <package android:name="com.pinterest"/>
+        <package android:name="com.instagram.android"/>
+        <package android:name="com.zhiliaoapp.musically"/>
+        <package android:name="com.ss.android.ugc.trill"/>
+        <package android:name="tv.twitch.android.app"/>
+        <package android:name="com.hulu.plus"/>
+        <package android:name="com.spotify.music"/>
+        <package android:name="com.amazon.avod.thirdpartyclient"/>
+        <package android:name="com.crunchyroll.crunchyroid"/>
+        <package android:name="com.imdb.mobile"/>
+        <package android:name="com.google.android.apps.youtube.music"/>
+        <package android:name="com.tumblr"/>
+        <package android:name="com.nianticlabs.pokemongo"/>
+        <package android:name="com.king.candycrushsaga"/>
+        <package android:name="com.supercell.clashroyale"/>
+        <package android:name="com.supercell.clashofclans"/>
+    </queries>
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false"/>
+    <application android:name=".Aurelia" android:label="Aurelia" android:icon="@mipmap/launcher"
+        android:theme="@style/AppTheme" android:allowBackup="false"
+        android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules">
+        <receiver android:name=".reminders.ReminderAction" android:exported="false"/>
+        <receiver android:name=".reminders.ExactReminder" android:exported="false"/>
+        <receiver android:name=".reminders.ThoughtReceiver" android:exported="false"/>
+        <receiver android:name=".reminders.RestoreReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <provider android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
+            <meta-data android:name="androidx.work.WorkManagerInitializer" tools:node="remove"/>
+        </provider>
+        <receiver android:name=".widget.GlanceWidget" android:exported="false" android:label="Aurelia · Today">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_widget_info"/>
+        </receiver>
+        <service android:name=".art.ArcadeWall" android:label="Aurelia · Renaissance Light" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.StillLifeWall" android:label="Aurelia · Dutch Still Life" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.TideWall" android:label="Aurelia · Japanese Woodblock" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.TheatreWall" android:label="Aurelia · Art Deco Nocturne" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.GardenWall" android:label="Aurelia · Surreal Garden" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.PorticoWall" android:label="Aurelia · Monochrome Architecture" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.BalanceWall" android:label="Aurelia · Quiet Geometry" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.BoulevardWall" android:label="Aurelia · Twilight Boulevard" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.MonsoonWall" android:label="Aurelia · Monsoon Window" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.LibraryWall" android:label="Aurelia · Midnight Library" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.DesertWall" android:label="Aurelia · Desert Cinema" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.DawnWall" android:label="Aurelia · Himalayan Dawn" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.BotanicalWall" android:label="Aurelia · Botanical Study" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.InkWall" android:label="Aurelia · Indian Ink" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.AtlasWall" android:label="Aurelia · Celestial Atlas" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.RainWall" android:label="Aurelia · Neon Rain" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.SundayWall" android:label="Aurelia · Sunday Sunlight" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.TrainWall" android:label="Aurelia · Train Window" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.DailyWall" android:label="Aurelia · Wallpaper of the day" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <service android:name=".art.DaylightWall" android:label="Aurelia · Time of day" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter><meta-data android:name="android.service.wallpaper" android:resource="@xml/depth_wallpaper"/>
+        </service>
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

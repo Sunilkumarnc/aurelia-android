@@ -1,0 +1,24 @@
+Categories:
+  - Productivity
+
+License: GPL-3.0-only
+
+SourceCode: https://github.com/Sunilkumarnc/aurelia-android
+IssueTracker: https://github.com/Sunilkumarnc/aurelia-android/issues
+Changelog: https://github.com/Sunilkumarnc/aurelia-android/releases
+
+RepoType: git
+Repo: https://github.com/Sunilkumarnc/aurelia-android.git
+
+Builds:
+  - versionName: '2.0'
+    versionCode: 2
+    commit: v2.0
+    subdir: app
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 2.0
+CurrentVersionCode: 2

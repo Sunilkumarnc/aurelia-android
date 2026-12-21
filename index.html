@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#151310" />
+    <meta name="description" content="Aurelia — a calm task and wallpaper companion." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Aurelia</title>
+  </head>
+  <body>
+    <main id="app" class="app wallpaper-renaissance">
+      <section class="screen glance-screen active" data-screen="today" aria-label="Today">
+        <div class="art-layer"></div><div class="foreground-arch" aria-hidden="true"></div><div class="scrim"></div>
+        <div class="glance-content">
+          <header class="topline"><span id="weather">☁ 26°</span><button class="icon-button" data-action="toggle-depth" aria-label="Toggle depth effect">◌</button></header>
+          <div class="clock"><div id="time">10:09</div><p id="date">Saturday, 20 December</p></div>
+          <section class="glance-tasks" aria-label="Today's tasks">
+            <div class="eyebrow"><span>YOUR DAY</span><span id="progress">0 / 0</span></div>
+            <div id="glance-task-list"></div>
+            <button class="quick-add" data-action="open-add">+ Add a quiet intention</button>
+          </section>
+          <p class="glance-hint">Swipe gently. Move deliberately.</p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="tasks"><header class="page-header"><p class="eyebrow">ORGANIZE</p><h1>Tasks</h1><button class="round-add" data-action="open-add" aria-label="Add task">+</button></header><div class="filter-row" id="task-filters"><button class="selected" data-filter="all">All</button><button data-filter="today">Today</button><button data-filter="done">Done</button></div><div class="task-list" id="task-list"></div></section>
+
+      <section class="screen" data-screen="wallpapers"><header class="page-header"><p class="eyebrow">ORIGINAL COLLECTIONS</p><h1>Wallpapers</h1></header><div class="filter-row" id="wallpaper-filters"><button class="selected" data-wall-filter="all">All</button><button data-wall-filter="art">Art</button><button data-wall-filter="minimal">Minimal</button><button data-wall-filter="cinematic">Cinematic</button></div><div class="wallpaper-grid" id="wallpaper-grid"></div></section>
+
+      <section class="screen" data-screen="focus"><header class="page-header"><p class="eyebrow">BE HERE NOW</p><h1>Focus</h1></header><div class="focus-orb"><span id="focus-time">25:00</span><small id="focus-state">READY</small></div><p class="focus-task" id="focus-task">Choose one task. Give it your whole attention.</p><button class="primary" data-action="toggle-focus">Begin focus</button><div class="ambience"><p class="eyebrow">AMBIENCE</p><div><button class="selected" data-ambience="Silent">Silent</button><button data-ambience="Rain">Rain</button><button data-ambience="Library">Library</button></div></div><button class="subtle-button" data-action="distraction-free">Hide distractions</button></section>
+
+      <section class="screen" data-screen="settings"><header class="page-header"><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1></header><div class="settings"><label><span>Depth movement</span><input id="depth-toggle" type="checkbox" checked /></label><label><span>24-hour clock</span><input id="clock-toggle" type="checkbox" /></label><label><span>Warm palette</span><input id="palette-toggle" type="checkbox" checked /></label><button class="subtle-button" data-action="reset">Reset demo data</button><p class="legal-note">Aurelia is a glance-screen companion. Android does not allow ordinary apps to replace its secure lock screen.</p></div></section>
+
+      <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-nav="today"><i>◐</i><span>Today</span></button><button class="nav-item" data-nav="tasks"><i>✓</i><span>Tasks</span></button><button class="nav-item" data-nav="wallpapers"><i>▧</i><span>Art</span></button><button class="nav-item" data-nav="focus"><i>◌</i><span>Focus</span></button><button class="nav-item" data-nav="settings"><i>⚙</i><span>Settings</span></button></nav>
+    </main>
+    <dialog id="task-dialog"><form method="dialog" id="task-form"><button class="close" value="cancel" aria-label="Close">×</button><p class="eyebrow">A SMALL PROMISE</p><h2>Add a task</h2><input id="task-title" required maxlength="80" placeholder="What deserves your attention?" /><div class="form-row"><select id="task-category"><option>Personal</option><option>Work</option><option>Health</option><option>Creative</option></select><input id="task-time" type="time" /></div><select id="task-priority"><option value="soft">Soft priority</option><option value="important">Important</option><option value="urgent">Urgent</option></select><button class="primary" value="default">Save task</button></form></dialog>
+    <dialog id="wallpaper-dialog"><div id="wallpaper-preview"></div><form method="dialog"><button class="close" value="cancel" aria-label="Close">×</button><div id="wallpaper-info"></div><button class="primary" id="use-wallpaper" value="default">Use on glance screen</button></form></dialog>
+    <div class="onboarding" id="onboarding"><div><p class="eyebrow">WELCOME TO AURELIA</p><h2>Less noise.<br>More intention.</h2><p>Keep your day visible through original depth wallpapers and a few deliberate tasks. Install this page to your Android home screen for the most app-like experience.</p><button class="primary" data-action="close-onboarding">Begin</button></div></div>
+    <script src="app.js"></script>
+  </body>
+</html>

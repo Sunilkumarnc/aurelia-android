@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:id="@+id/notice_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:maxLines="2"
+        android:ellipsize="end" android:layout_marginBottom="5dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@+id/complete_task" style="@style/NoticeAction" android:text="@string/complete"
+            android:background="@drawable/notice_complete" android:textColor="#201C16"/>
+        <Button android:id="@+id/tomorrow" style="@style/NoticeAction" android:text="@string/tomorrow"/>
+        <Button android:id="@+id/open_task" style="@style/NoticeAction" android:text="@string/open"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@+id/ten" style="@style/NoticeAction" android:text="@string/snooze_ten"/>
+        <Button android:id="@+id/hour" style="@style/NoticeAction" android:text="@string/snooze_hour"/>
+    </LinearLayout>
+</LinearLayout>

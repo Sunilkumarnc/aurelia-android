@@ -1,0 +1,13 @@
+<resources>
+    <string name="widget_heading">AURELIA  /  TODAY</string>
+    <string name="widget_empty">Your day is clear.</string>
+    <string name="widget_example">Plan weekly review</string>
+    <string name="widget_description">See the time, capture a thought and complete up to three tasks.</string>
+    <string name="capture">Quick capture</string>
+    <string name="plus">+</string>
+    <string name="complete">Complete</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="open">Open</string>
+    <string name="snooze_ten">Snooze 10 min</string>
+    <string name="snooze_hour">Snooze 1 hour</string>
+</resources>

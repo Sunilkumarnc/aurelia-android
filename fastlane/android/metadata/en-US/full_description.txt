@@ -1,0 +1,9 @@
+See what matters next, act in one tap, and keep your phone beautiful.
+
+Aurelia is an offline Android planner, focus timer and wallpaper collection. It works alongside Android's secure lock screen through normal notifications and system wallpaper controls — Android always keeps control of the lock screen.
+
+Today shows a large clock, your daily intention, one Now card, Your Top 3, quick capture and a focus shortcut. Tasks supports quick add or full details with categories, priorities, recurrence, reminders, subtasks and shortcuts. Focus offers configurable sessions with optional ambience and habits. Wallpapers are 18 original prints you can preview with a clock-safe zone and apply as still or depth wallpapers.
+
+No accounts, ads, feeds or tracking. Your data stays on your device; export is a readable JSON copy you control.
+
+The GitHub build optionally uses on-device ML Kit / Gemini Nano on supported devices for editable draft suggestions. The F-Droid build omits that proprietary dependency, so those features stay hidden there.

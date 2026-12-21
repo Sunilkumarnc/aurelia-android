@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center_vertical" android:background="@drawable/widget_ground"
+    android:orientation="vertical" android:padding="12dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/widget_heading" android:textSize="11sp" android:textColor="#D9BE92"/>
+    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:fontFamily="serif" android:textSize="29sp" android:textColor="#F2EADF"/>
+    <LinearLayout style="@style/WidgetRow">
+        <TextView style="@style/WidgetCheck"/>
+        <TextView style="@style/WidgetTitle" android:text="@string/widget_example"/>
+    </LinearLayout>
+</LinearLayout>

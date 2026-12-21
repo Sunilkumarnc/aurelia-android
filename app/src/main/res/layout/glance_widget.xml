@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:padding="12dp"
+    android:gravity="center_vertical" android:background="@drawable/widget_ground" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="@string/widget_heading" android:textSize="11sp" android:textColor="#D9BE92"/>
+            <TextClock android:id="@+id/clock" android:layout_width="match_parent" android:layout_height="38dp" android:fontFamily="serif" android:textSize="30sp" android:textColor="#F2EADF" android:autoSizeTextType="uniform" android:autoSizeMaxTextSize="30sp" android:autoSizeMinTextSize="15sp" android:autoSizeStepGranularity="1sp" android:maxLines="1"/>
+        </LinearLayout>
+        <TextView android:id="@+id/capture" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center"
+            android:contentDescription="@string/capture" android:text="@string/plus" android:textColor="#D9BE92" android:textSize="24sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/empty" style="@style/WidgetTitle" android:text="@string/widget_empty" android:visibility="gone"/>
+    <LinearLayout android:id="@+id/row1" style="@style/WidgetRow"><TextView android:id="@+id/check1" style="@style/WidgetCheck"/><TextView android:id="@+id/title1" style="@style/WidgetTitle"/></LinearLayout>
+    <LinearLayout android:id="@+id/row2" style="@style/WidgetRow" android:visibility="gone"><TextView android:id="@+id/check2" style="@style/WidgetCheck"/><TextView android:id="@+id/title2" style="@style/WidgetTitle"/></LinearLayout>
+    <LinearLayout android:id="@+id/row3" style="@style/WidgetRow" android:visibility="gone"><TextView android:id="@+id/check3" style="@style/WidgetCheck"/><TextView android:id="@+id/title3" style="@style/WidgetTitle"/></LinearLayout>
+</LinearLayout>

@@ -1,11 +1,14 @@
 Categories:
-  - Productivity
+  - Calendar & Agenda
+  - Task
 
 License: GPL-3.0-only
 
 SourceCode: https://github.com/Sunilkumarnc/aurelia-android
 IssueTracker: https://github.com/Sunilkumarnc/aurelia-android/issues
 Changelog: https://github.com/Sunilkumarnc/aurelia-android/releases
+
+AutoName: Aurelia
 
 RepoType: git
 Repo: https://github.com/Sunilkumarnc/aurelia-android.git
